@@ -1,0 +1,12 @@
+:root{--navy:#0b2a4a;--teal:#0f766e}
+body{color:#172b3f;font-family:"Segoe UI",system-ui,sans-serif}
+.civic-nav{background:var(--navy)}
+.hero{background:#e6f4f2;border-bottom:8px solid var(--teal);padding:4.5rem 0}
+.hero h1{color:var(--navy);font-weight:750;font-size:clamp(2rem,6vw,3.6rem);max-width:16ch}
+.hero p{max-width:60ch}
+.tile{border:1px solid #cbdde3;border-radius:8px;padding:1rem;height:100%}
+.tile i{display:block;font-size:1.8rem;color:var(--teal)}
+.btn-civic{background:var(--teal);color:#fff}
+.btn-civic:hover{background:var(--navy);color:#fff}
+.navlinks a{color:#fff}
+.timeline li{border-left:3px solid var(--teal);padding:0 0 1rem 1rem;list-style:none}

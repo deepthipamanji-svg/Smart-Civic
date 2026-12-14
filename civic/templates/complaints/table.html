@@ -1,0 +1,5 @@
+<div class="table-responsive"><table class="table align-middle">
+<tr><th>ID</th><th>Issue</th><th>Area</th><th>Status</th></tr>
+{% for c in complaints %}<tr><td><a href="{% url 'detail' c.code %}">{{ c.code }}</a></td><td>{{ c.title }}</td><td>{{ c.area }}</td>
+<td><span class="badge text-bg-secondary">{{ c.get_status_display }}</span></td></tr>
+{% empty %}<tr><td colspan="4">No complaints found.</td></tr>{% endfor %}</table></div>

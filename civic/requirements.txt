@@ -1,0 +1,7 @@
+Django>=5.1,<6
+Pillow>=10
+dj-database-url>=2
+python-dotenv>=1
+psycopg[binary]>=3
+gunicorn>=22
+whitenoise>=6

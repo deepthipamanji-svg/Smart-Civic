@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<header class="hero"><div class="container">
+<h1>Together, Let's Build a Better City</h1>
+<p>Report civic problems in your surroundings. Upload a photograph, share your location, and help authorities create cleaner, safer and smarter communities.</p>
+<a class="btn btn-civic me-2" href="{% url 'report' %}">Report an Issue</a><a class="btn btn-outline-secondary" href="{% url 'complaints' %}">Track Complaint</a>
+<p class="small mt-3">{{ total }} complaints recorded, {{ resolved }} resolved.</p>
+</div></header>
+<main class="container py-5"><h2 class="h4 mb-4">What you can report</h2><div class="row g-3">
+{% for c in categories %}<div class="col-6 col-md-3"><div class="tile"><i class="bi {{ c.icon }}"></i>{{ c.name }}</div></div>
+{% empty %}<p>Run <code>python manage.py seed</code> to load categories.</p>{% endfor %}
+</div></main>{% endblock %}

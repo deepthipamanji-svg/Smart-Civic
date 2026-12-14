@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}<main class="container py-4">
+<h1 class="h3">{% if user.role == "citizen" %}My complaints{% else %}Complaints{% endif %}</h1>
+<form class="row g-2 mb-3">
+<div class="col-md-3"><input class="form-control" name="q" value="{{ q }}" placeholder="Complaint ID" aria-label="Complaint ID"></div>
+<div class="col-md-3"><select class="form-select" name="status" aria-label="Status"><option value="">All statuses</option>{% for k, l in statuses %}<option value="{{ k }}" {% if f.status == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><select class="form-select" name="category" aria-label="Category"><option value="">All categories</option>{% for x in categories %}<option value="{{ x.pk }}" {% if f.category == x.pk|stringformat:"s" %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><select class="form-select" name="department" aria-label="Department"><option value="">All departments</option>{% for x in departments %}<option value="{{ x.pk }}" {% if f.department == x.pk|stringformat:"s" %}selected{% endif %}>{{ x }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><input class="form-control" name="district" value="{{ f.district }}" placeholder="District" aria-label="District"></div>
+<div class="col-md-3"><input class="form-control" name="area" value="{{ f.area }}" placeholder="Area" aria-label="Area"></div>
+<div class="col-md-3"><input class="form-control" type="date" name="date" value="{{ f.date }}" aria-label="Date"></div>
+<div class="col-md-3"><button class="btn btn-civic">Apply filters</button></div></form>{% include "complaints/table.html" %}</main>{% endblock %}

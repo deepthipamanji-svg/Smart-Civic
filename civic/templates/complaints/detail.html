@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}<main class="container py-4">
+<h1 class="h3">{{ c.title }}</h1>
+<p><strong>{{ c.code }}</strong>, {{ c.get_status_display }}</p>
+<dl class="row"><dt class="col-sm-3">Submitted</dt><dd class="col-sm-9">{{ c.created_at|date:"d M Y, H:i" }}</dd>
+<dt class="col-sm-3">Category</dt><dd class="col-sm-9">{{ c.category }}</dd>
+<dt class="col-sm-3">Location</dt><dd class="col-sm-9">{{ c.street }} {{ c.landmark }}, {{ c.area }}, {{ c.city }}, {{ c.district }}, {{ c.state }}</dd>
+<dt class="col-sm-3">Department</dt><dd class="col-sm-9">{{ c.department|default:"Not assigned yet" }}</dd></dl>
+<p>{{ c.description|linebreaksbr }}</p>
+<div class="row g-3"><figure class="col-md-6"><img class="img-fluid rounded" src="{{ c.photo.url }}" alt="Reported issue"><figcaption>Reported</figcaption></figure>
+{% if c.resolution_photo %}<figure class="col-md-6"><img class="img-fluid rounded" src="{{ c.resolution_photo.url }}" alt="Resolved issue"><figcaption>Resolved {{ c.resolved_at|date:"d M Y" }}</figcaption></figure>{% endif %}</div>
+{% if form %}<h2 class="h5">Update complaint</h2><form method="post" enctype="multipart/form-data" class="mb-4">{% csrf_token %}{{ form.as_div }}<button class="btn btn-civic mt-2">Save update</button></form>{% endif %}
+<h2 class="h5">Progress</h2><ol class="timeline">{% for u in c.updates.all %}<li><strong>{{ u.get_status_display }}</strong>
+<div>{{ u.created_at|date:"d M Y, H:i" }}</div>{{ u.remarks }}</li>{% endfor %}</ol></main>{% endblock %}

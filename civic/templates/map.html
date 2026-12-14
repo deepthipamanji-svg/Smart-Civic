@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}<main class="container py-4">
+<h1 class="h3">Public issues map</h1><p>Blue: open. Orange: work in progress. Green: resolved.</p>
+<div id="map" style="height:65vh"></div></main>{{ points|json_script:"points" }}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const map = L.map("map").setView([20.6, 79], 5);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {attribution: "&copy; OpenStreetMap contributors"}).addTo(map);
+JSON.parse(document.getElementById("points").textContent).forEach(p => {
+  const color = {resolved: "#15803d", progress: "#d97706"}[p.status] || "#1d4ed8";
+  const text = document.createElement("div"); text.textContent = p.label;
+  L.circleMarker([p.lat, p.lng], {color}).addTo(map).bindPopup(text);
+});
+</script>{% endblock %}

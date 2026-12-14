@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% block content %}<main class="container py-4" style="max-width:640px">
+<h1 class="h3">Report an issue</h1>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.as_div }}
+<img id="preview" class="img-fluid rounded my-2" alt="Selected photo preview" hidden>
+<button type="button" id="gps" class="btn btn-outline-secondary mt-2">Use my current location</button>
+<p id="gps-msg" role="status"></p>
+<button class="btn btn-civic">Submit complaint</button></form></main>
+<script>
+const el = id => document.getElementById(id);
+el("id_photo").addEventListener("change", e => {
+  const f = e.target.files[0], img = el("preview");
+  img.hidden = !f;
+  if (f) img.src = URL.createObjectURL(f);
+  el("preview").style.maxHeight = "260px";
+});
+el("id_photo").after(el("preview"));
+el("gps").addEventListener("click", () => {
+  const msg = el("gps-msg");
+  if (!navigator.geolocation) { msg.textContent = "Location is not available in this browser."; return; }
+  msg.textContent = "Finding your location…";
+  navigator.geolocation.getCurrentPosition(p => {
+    el("id_latitude").value = p.coords.latitude.toFixed(6);
+    el("id_longitude").value = p.coords.longitude.toFixed(6);
+    msg.textContent = "Location added.";
+  }, () => msg.textContent = "Couldn't get your location. Enter the address manually.");
+});
+</script>{% endblock %}

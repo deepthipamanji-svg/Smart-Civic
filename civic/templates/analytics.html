@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}<main class="container py-4">
+<h1 class="h3">Analytics and reports</h1><a class="btn btn-civic mb-3" href="{% url 'export' %}">Export CSV</a>
+<div class="row g-4" id="charts"></div></main>{{ charts|json_script:"data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+JSON.parse(document.getElementById("data").textContent).forEach(c => {
+  const box = document.createElement("div"), h = document.createElement("h2"), cv = document.createElement("canvas");
+  box.className = "col-md-6"; h.className = "h6"; h.textContent = c.title;
+  box.append(h, cv); document.getElementById("charts").append(box);
+  new Chart(cv, {type: "bar", data: {labels: c.labels, datasets: [{label: "Complaints", data: c.data, backgroundColor: "#0f766e"}]},
+    options: {scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}});
+});
+</script>{% endblock %}

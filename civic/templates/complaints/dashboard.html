@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<main class="container py-4">
+<h1 class="h3">Welcome, {{ user.first_name|default:user.username }}</h1>
+{% if user.role == "citizen" %}<a class="btn btn-civic mb-3" href="{% url 'report' %}">Report new issue</a>{% endif %}
+<div class="row g-3 mb-4">{% for label, n in stats %}<div class="col-6 col-md-3"><div class="tile">{{ label }}<div class="h3">{{ n }}</div></div></div>{% endfor %}</div>
+{% if user.role != "citizen" or user.is_superuser %}<p>{% for label, n in by_status %}<span class="badge text-bg-light border me-1">{{ label }}: {{ n }}</span>{% endfor %}</p>{% endif %}
+<h2 class="h5">Recent complaints</h2>{% include "complaints/table.html" %}
+<h2 class="h5">Notifications</h2><ul>{% for n in notes %}<li>{{ n.message }}</li>{% empty %}<li>No notifications yet.</li>{% endfor %}</ul>
+</main>{% endblock %}
