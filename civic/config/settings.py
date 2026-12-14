@@ -7,7 +7,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 DEBUG = os.getenv("DEBUG", "False") == "True"
 SECRET_KEY = os.getenv("SECRET_KEY") or ("dev-only-key" if DEBUG else None)
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+ALLOWED_HOSTS = [
+    "smart-civic-system-jdgg.onrender.com",
+    "localhost",
+    "127.0.0.1",
+]
+CSRF_TRUSTED_ORIGINS = [
+    "https://smart-civic-system-jdgg.onrender.com",
+]
 INSTALLED_APPS = [f"django.contrib.{a}" for a in
     ("admin", "auth", "contenttypes", "sessions", "messages", "staticfiles")] + [
     "accounts", "departments", "complaints", "notifications", "analytics", "core"]
